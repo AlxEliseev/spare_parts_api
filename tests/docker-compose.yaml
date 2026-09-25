@@ -1,0 +1,12 @@
+version: '3.2'
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=spare_parts_test_db
+    ports:
+      - '5432:5432'
+    volumes:
+      - ~/spare_parts_test_pg_data:/var/lib/postgresql/data
