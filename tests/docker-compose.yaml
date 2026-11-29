@@ -9,4 +9,4 @@ services:
     ports:
       - '5432:5432'
     volumes:
-      - ~/spare_parts_test_pg_data:/var/lib/postgresql/data
+      - ../spare_parts_test_pg_data:/var/lib/postgresql/data

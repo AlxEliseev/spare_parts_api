@@ -1,5 +1,5 @@
 import csv
-from sqlalchemy import insert
+from sqlalchemy import insert, text
 from sqlalchemy.orm import Session
 from src.models import SparePartsItemOrm
 
@@ -16,6 +16,13 @@ def load_spare_parts_from_csv(file_path: str, session: Session):
                 records
             )
             session.commit()
+
+        table_name = SparePartsItemOrm.__table__.name
+
+        session.execute(
+            text(f"SELECT setval(pg_get_serial_sequence('{table_name}', 'id'), COALESCE(max(id), 1)) FROM {table_name};")
+        )
+        session.commit()
 
 def recreate_csv():
     # script for csv preparing for spare parts import
