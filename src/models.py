@@ -48,11 +48,11 @@ class Base(DeclarativeBase):
 class SparePartsItemOrm(Base):
     __tablename__ = 'spare_parts_table'
     id: Mapped[intpk]
-    name: Mapped[str] = mapped_column(String(50), nullable=False)
-    item_no: Mapped[str] = mapped_column(String(50))
+    name: Mapped[str] = mapped_column(String(250), nullable=False)
+    item_no: Mapped[str] = mapped_column(String(250))
     specification: Mapped[str | None] = mapped_column(String(50))
     full_name: Mapped[str] = mapped_column(
-        String(160),
+        String(500),
         Computed("name || ' ' || item_no || ' ' || coalesce(specification, '')")
     )
     original_id: Mapped[int | None] = mapped_column(
@@ -68,11 +68,11 @@ class SparePartsItemOrm(Base):
     )
     original: Mapped[Optional["SparePartsItemOrm"]] = relationship(
         remote_side="SparePartsItemOrm.id",
-        back_populates="analogs"
+        # back_populates="analogs"
     )
-    analogs: Mapped[list["SparePartsItemOrm"]] = relationship(
-        back_populates="original",
-    )
+    # analogs: Mapped[list["SparePartsItemOrm"]] = relationship(
+    #     back_populates="original",
+    # )
     __table_args__ = (
         Index("full_name_index", "full_name"),
     )
@@ -85,3 +85,5 @@ class ManufacturerOrm(Base):
         back_populates="manufacturer",
         cascade="all, delete-orphan",
     )
+
+

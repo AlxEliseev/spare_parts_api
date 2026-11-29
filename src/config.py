@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+# env for pytest
 BASE_DIR = Path(os.path.abspath(__file__)).parent.parent
 TARGET_ENV_FILE = os.getenv("ENV_FILE", ".env")
 ENV_FILE_PATH = BASE_DIR / TARGET_ENV_FILE

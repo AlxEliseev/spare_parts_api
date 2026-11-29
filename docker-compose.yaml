@@ -1,0 +1,24 @@
+services:  
+  app:
+    build:
+      context: .
+      dockerfile: src/Dockerfile
+    container_name: spare_parts_api_app
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:17
+    container_name: postgres
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=spare_parts_db
+    ports:
+      - '5432:5432'
+    volumes:
+      - ./spare_parts_pg_data:/var/lib/postgresql/data

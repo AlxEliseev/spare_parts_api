@@ -5,7 +5,7 @@ class SparePartItemAddDTO(BaseModel):
     name: str
     item_no: str
     specification: str | None = None
-    item_type: ItemType | None=  None
+    item_type: ItemType | None =  None
     item_relation_type: ItemRelationType | None = None
     original_id: int | None = None
     manufacturer_id: int | None = None
@@ -28,3 +28,6 @@ class SparePartItemRelDTO(SparePartItemDTO):
 
 class ManufacturerRelDTO(ManufacturerDTO):
     products: list[SparePartItemDTO]
+
+class ItemsSearchResultsSchema(BaseModel):
+    items: list[SparePartItemDTO]

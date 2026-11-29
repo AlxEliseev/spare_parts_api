@@ -144,3 +144,6 @@ prettifier.py
 
 # linter config
 setup.cfg
+
+spare_parts_pg_data/
+spare_parts_test_pg_data/
